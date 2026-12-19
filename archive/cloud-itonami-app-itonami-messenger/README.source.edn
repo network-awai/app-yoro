@@ -1,1 +1,0 @@
-{:schema "etzhayyim.repository/v1" :repository "etzhayyim/com-etzhayyim-app-messenger" :kind :standalone-app-artifact :canonical-record-format :edn :source-path "60-apps/etzhayyim-project-messenger"}

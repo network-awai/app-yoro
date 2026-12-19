@@ -5,8 +5,7 @@
   "type": "module",
   "scripts": {
     "test": "pnpm --dir ui test",
-    "build": "pnpm --dir ui build",
-    "svelte:build": "cd svelte && pnpm install --frozen-lockfile && pnpm build"
+    "build": "pnpm --dir ui build"
   },
   "dependencies": {
     "@awai/ui": "file:./ui/vendor/awai-ui",

@@ -6,64 +6,10 @@
   (:schema-version "kotoba/oac/v1")
   (:authority "network-awai/app-yoro")
   (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba"])
-  (:md-count 10)
+  (:md-count 1)
   (:full-text-held false)
 
   (instance :gov/DocumentationArtifact :md/doc-1
-    (:md/path "archive/cloud-itonami-app-chat-shell/README.md")
-    (:md/role :readme)
-    (:md/bytes 2184)
-    (:md/sha256 "76837fd5a5c84a589e3fb0f982a6feea14b19fa4f4a59f8fe2deb1b5cf01ce6a"))
-
-  (instance :gov/DocumentationArtifact :md/doc-2
-    (:md/path "archive/cloud-itonami-app-chat-shell/README.source.md")
-    (:md/role :doc)
-    (:md/bytes 6408)
-    (:md/sha256 "99ae491d3b2a103c2bdee42e0a29eec5739b9db5bb2a8aa627a40efa4e98accd"))
-
-  (instance :gov/DocumentationArtifact :md/doc-3
-    (:md/path "archive/cloud-itonami-app-chat-shell/docs/operator-quickstart.md")
-    (:md/role :doc)
-    (:md/bytes 5943)
-    (:md/sha256 "6c738b4b17a1cb556a1da7fdb9d4d020baecdbdad22f8459646d9f47e421d11b"))
-
-  (instance :gov/DocumentationArtifact :md/doc-4
-    (:md/path "archive/cloud-itonami-app-itonami-messenger/MIGRATION-TODO.md")
-    (:md/role :doc)
-    (:md/bytes 3088)
-    (:md/sha256 "82d452acd09221609a66412eb853acd9a2d481431f095311383615a0d2269add"))
-
-  (instance :gov/DocumentationArtifact :md/doc-5
-    (:md/path "archive/cloud-itonami-app-itonami-messenger/README.md")
-    (:md/role :readme)
-    (:md/bytes 2946)
-    (:md/sha256 "292e3e38f14f3e32d43de964a1d33baa1476b8dfbcb7f87201ad2a57fa52104f"))
-
-  (instance :gov/DocumentationArtifact :md/doc-6
-    (:md/path "docs/chat-captcha-aiueos-dapp.md")
-    (:md/role :doc)
-    (:md/bytes 2570)
-    (:md/sha256 "5f1c228860fe5f1f79cf9596bcf8d1dad2b421553689aca4ad1bd643072f00f9"))
-
-  (instance :gov/DocumentationArtifact :md/doc-7
-    (:md/path "docs/todoke-delivery.md")
-    (:md/role :doc)
-    (:md/bytes 3666)
-    (:md/sha256 "2db2ada81b319dc126608a63d8d97ea241200f0f248332eee2aa680e6ff55428"))
-
-  (instance :gov/DocumentationArtifact :md/doc-8
-    (:md/path "lg/AGENTS.md")
-    (:md/role :doc)
-    (:md/bytes 10758)
-    (:md/sha256 "a6f08e8e7361517fab513b2e3a149754d77fbd653a27765fdbd9a75e6136783e"))
-
-  (instance :gov/DocumentationArtifact :md/doc-9
-    (:md/path "lg/clj/README.md")
-    (:md/role :readme)
-    (:md/bytes 2892)
-    (:md/sha256 "bfd48533fcb5b54a733d1429aa9c444fced9bc4f9c3d94b952e9d0cb8b140a8d"))
-
-  (instance :gov/DocumentationArtifact :md/doc-10
     (:md/path "ui/README.md")
     (:md/role :readme)
     (:md/bytes 2716)
