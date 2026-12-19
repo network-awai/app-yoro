@@ -7,7 +7,7 @@
 - **Canonical Interface**: `gov.DomainGovernedArtifact` (zero local interface duplication)
 - **Canonical Parent Target**: `oac.SekaiShushuDomain`
 - **Cross-Ontology Links (2)**: `yoroChatOntologyToRepositoryAnchor` -> `gov.RepositoryAnchor`, `yoroChatOntologyToCanonicalParent` -> `oac.SekaiShushuDomain`
-- **Indexed Markdown Artifacts**: 10 (`osdk/docs-manifest.oac.kotoba`)
+- **Indexed Markdown Artifacts**: 1 (`osdk/docs-manifest.oac.kotoba`)
 
 ## Local ObjectTypes (6)
 - `Space` (PK: `spaceId`) — A chat space that can be a regular space, group chat, direct message, or agent-chat conversation.

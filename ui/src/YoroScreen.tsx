@@ -125,7 +125,7 @@ function YoroWorkspace() {
           </ul>
         </Card>
         {selected ? <SpaceManagement space={selected} /> : null}
-        <p className="awai-caption awai-muted">チャット本文は既存の Svelte 画面で扱います。この画面はスペースの一覧と設定を担当します。</p>
+        <p className="awai-caption awai-muted">スペースの一覧、メッセージ、スレッド、リアクションをこの画面で管理します。</p>
       </Stack>
       <Dialog isOpen={creating} onOpenChange={setCreating} title="新しいチャット" footer={<Button onClick={() => setCreating(false)}>閉じる</Button>}>
         <NewSpaceForm onSubmit={createSpaceAction} busy={create.isPending} />
