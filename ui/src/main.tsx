@@ -19,17 +19,18 @@ const mcpStorage = mcp ? {
 } : globalThis.localStorage;
 const engine = createYoroEngine({ storage: mcpStorage });
 if (mcp) {
-  const pending = new Map<string, (message: { result?: unknown; error?: { message?: string } }) => void>();
+  type RpcMessage = { jsonrpc?: string; id?: string; method?: string; result?: unknown; error?: { message?: string } };
+  const pending = new Map<string, (message: RpcMessage) => void>();
   let nextId = 1;
   window.addEventListener("message", (event) => {
     if (event.source !== window.parent) return;
-    const message = event.data as { jsonrpc?: string; id?: string; method?: string };
+    const message = event.data as RpcMessage;
     if (message?.jsonrpc === "2.0" && message.id && pending.has(message.id) && !message.method) {
       pending.get(message.id)?.(message);
       pending.delete(message.id);
     }
   });
-  const rpc = (method: string, params: Record<string, unknown>) => new Promise<{ result?: unknown; error?: { message?: string } }>((resolve) => {
+  const rpc = (method: string, params: Record<string, unknown>) => new Promise<RpcMessage>((resolve) => {
     const id = `view-${nextId++}`;
     pending.set(id, resolve);
     window.parent.postMessage({ jsonrpc: "2.0", id, method, params }, "*");
