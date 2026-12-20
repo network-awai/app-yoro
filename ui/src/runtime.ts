@@ -1,12 +1,12 @@
 // Yoro's on-device ontology runtime: osdk/ (ontology.json, domain rules, Functions) behind the
 // generated OSDK client. See src/awai-osdk/engine.ts.
-import ir from "../../osdk/ontology.json";
-import metadata from "../../osdk/ontology-metadata.json";
+import ir from "../../osdk/ontology.json" with { type: "json" };
+import metadata from "../../osdk/ontology-metadata.json" with { type: "json" };
 import { createOntologyStore, runQuery } from "../../osdk/ontology-runtime.mts";
 import { RULES } from "../../osdk/domain-rules.mts";
 import { ONTOLOGY_API_NAME, ONTOLOGY_RID } from "../../osdk/constants.mts";
-import { LocalOntologyEngine, type EngineConfig } from "./awai-osdk/engine.js";
-import { describeError } from "./errors.js";
+import { LocalOntologyEngine, type EngineConfig } from "./awai-osdk/engine.ts";
+import { describeError } from "./errors.ts";
 
 export const STORAGE_KEY = "network.awai.yoro:ontology-journal";
 /** The person using Yoro on this device: an opaque handle and their renrakusaki Person id. */
