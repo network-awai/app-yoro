@@ -1,0 +1,1035 @@
+{
+  "schema": "awai.app.operations.v1",
+  "appId": "network.awai.yoro",
+  "packageId": "network.awai.yoro",
+  "app": {
+    "appId": "network.awai.yoro",
+    "title": "Yoro",
+    "version": "0.1.0",
+    "description": "よろ is a local chat app. Its operations stay on this device and writes ask for operation-specific consent."
+  },
+  "screen": {
+    "id": "app",
+    "title": "Yoro",
+    "displayModes": [
+      "inline",
+      "fullscreen"
+    ],
+    "connectDomains": []
+  },
+  "operationsModule": "operations/yoro.mts",
+  "bridgeRegistration": {
+    "registry": "packages/itonami-mcp-app/apps.json",
+    "appId": "network.awai.yoro",
+    "prefix": "yoro",
+    "operations": "../../apps/yoro/operations/yoro.mts"
+  },
+  "operations": [
+    {
+      "name": "list_space",
+      "title": "Space を読む",
+      "readOnly": true,
+      "destructive": false,
+      "openWorld": false,
+      "screen": "app",
+      "input": {
+        "type": "object",
+        "properties": {
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 500
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "list_member",
+      "title": "Member を読む",
+      "readOnly": true,
+      "destructive": false,
+      "openWorld": false,
+      "screen": "app",
+      "input": {
+        "type": "object",
+        "properties": {
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 500
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "list_message",
+      "title": "Message を読む",
+      "readOnly": true,
+      "destructive": false,
+      "openWorld": false,
+      "screen": "app",
+      "input": {
+        "type": "object",
+        "properties": {
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 500
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "list_thread",
+      "title": "Thread を読む",
+      "readOnly": true,
+      "destructive": false,
+      "openWorld": false,
+      "screen": "app",
+      "input": {
+        "type": "object",
+        "properties": {
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 500
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "list_mention",
+      "title": "Mention を読む",
+      "readOnly": true,
+      "destructive": false,
+      "openWorld": false,
+      "screen": "app",
+      "input": {
+        "type": "object",
+        "properties": {
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 500
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "list_reaction",
+      "title": "Reaction を読む",
+      "readOnly": true,
+      "destructive": false,
+      "openWorld": false,
+      "screen": "app",
+      "input": {
+        "type": "object",
+        "properties": {
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 500
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "create_space",
+      "title": "Create Space",
+      "readOnly": false,
+      "destructive": false,
+      "openWorld": false,
+      "screen": "app",
+      "input": {
+        "type": "object",
+        "properties": {
+          "canonicalTargetId": {
+            "type": "string"
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "displayName": {
+            "type": "string"
+          },
+          "egressPermitted": {
+            "type": "boolean"
+          },
+          "executionMode": {
+            "type": "string",
+            "enum": [
+              "VALIDATE_ONLY",
+              "VALIDATE_AND_EXECUTE"
+            ]
+          },
+          "governanceStatus": {
+            "type": "string",
+            "enum": [
+              "admitted",
+              "passed",
+              "recorded",
+              "blocked"
+            ]
+          },
+          "isArchived": {
+            "type": "boolean"
+          },
+          "modelId": {
+            "type": "string"
+          },
+          "ontologyVerificationState": {
+            "type": "string"
+          },
+          "repositoryAnchorId": {
+            "type": "string"
+          },
+          "spaceId": {
+            "type": "string"
+          },
+          "spaceState": {
+            "type": "string"
+          },
+          "spaceType": {
+            "type": "string"
+          },
+          "updatedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "validationDigest": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "createdAt",
+          "displayName",
+          "egressPermitted",
+          "executionMode",
+          "governanceStatus",
+          "spaceId",
+          "spaceState",
+          "spaceType",
+          "validationDigest"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "post_message",
+      "title": "Post Message",
+      "readOnly": false,
+      "destructive": false,
+      "openWorld": false,
+      "screen": "app",
+      "input": {
+        "type": "object",
+        "properties": {
+          "bodyText": {
+            "type": "string"
+          },
+          "canonicalTargetId": {
+            "type": "string"
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "egressPermitted": {
+            "type": "boolean"
+          },
+          "executionMode": {
+            "type": "string",
+            "enum": [
+              "VALIDATE_ONLY",
+              "VALIDATE_AND_EXECUTE"
+            ]
+          },
+          "governanceStatus": {
+            "type": "string",
+            "enum": [
+              "admitted",
+              "passed",
+              "recorded",
+              "blocked"
+            ]
+          },
+          "isEdited": {
+            "type": "boolean"
+          },
+          "isRevoked": {
+            "type": "boolean"
+          },
+          "messageId": {
+            "type": "string"
+          },
+          "messageRole": {
+            "type": "string"
+          },
+          "messageState": {
+            "type": "string"
+          },
+          "ontologyVerificationState": {
+            "type": "string"
+          },
+          "repositoryAnchorId": {
+            "type": "string"
+          },
+          "sentAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "spaceId": {
+            "type": "string"
+          },
+          "updatedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "validationDigest": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "bodyText",
+          "createdAt",
+          "egressPermitted",
+          "executionMode",
+          "governanceStatus",
+          "messageId",
+          "messageRole",
+          "messageState",
+          "validationDigest"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "edit_message",
+      "title": "Edit Message",
+      "readOnly": false,
+      "destructive": false,
+      "openWorld": false,
+      "screen": "app",
+      "input": {
+        "type": "object",
+        "properties": {
+          "bodyText": {
+            "type": "string"
+          },
+          "canonicalTargetId": {
+            "type": "string"
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "egressPermitted": {
+            "type": "boolean"
+          },
+          "executionMode": {
+            "type": "string",
+            "enum": [
+              "VALIDATE_ONLY",
+              "VALIDATE_AND_EXECUTE"
+            ]
+          },
+          "governanceStatus": {
+            "type": "string",
+            "enum": [
+              "admitted",
+              "passed",
+              "recorded",
+              "blocked"
+            ]
+          },
+          "isEdited": {
+            "type": "boolean"
+          },
+          "isRevoked": {
+            "type": "boolean"
+          },
+          "messageId": {
+            "type": "string"
+          },
+          "messageRole": {
+            "type": "string"
+          },
+          "messageState": {
+            "type": "string"
+          },
+          "ontologyVerificationState": {
+            "type": "string"
+          },
+          "repositoryAnchorId": {
+            "type": "string"
+          },
+          "sentAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "spaceId": {
+            "type": "string"
+          },
+          "updatedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "validationDigest": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "bodyText",
+          "createdAt",
+          "egressPermitted",
+          "executionMode",
+          "governanceStatus",
+          "messageId",
+          "messageRole",
+          "messageState",
+          "validationDigest"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "archive_space",
+      "title": "Archive Space",
+      "readOnly": false,
+      "destructive": true,
+      "openWorld": false,
+      "screen": "app",
+      "input": {
+        "type": "object",
+        "properties": {
+          "canonicalTargetId": {
+            "type": "string"
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "displayName": {
+            "type": "string"
+          },
+          "egressPermitted": {
+            "type": "boolean"
+          },
+          "executionMode": {
+            "type": "string",
+            "enum": [
+              "VALIDATE_ONLY",
+              "VALIDATE_AND_EXECUTE"
+            ]
+          },
+          "governanceStatus": {
+            "type": "string",
+            "enum": [
+              "admitted",
+              "passed",
+              "recorded",
+              "blocked"
+            ]
+          },
+          "isArchived": {
+            "type": "boolean"
+          },
+          "modelId": {
+            "type": "string"
+          },
+          "ontologyVerificationState": {
+            "type": "string"
+          },
+          "repositoryAnchorId": {
+            "type": "string"
+          },
+          "spaceId": {
+            "type": "string"
+          },
+          "spaceState": {
+            "type": "string"
+          },
+          "spaceType": {
+            "type": "string"
+          },
+          "updatedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "validationDigest": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "createdAt",
+          "displayName",
+          "egressPermitted",
+          "executionMode",
+          "governanceStatus",
+          "spaceId",
+          "spaceState",
+          "spaceType",
+          "validationDigest"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "add_reaction",
+      "title": "Add Reaction",
+      "readOnly": false,
+      "destructive": false,
+      "openWorld": false,
+      "screen": "app",
+      "input": {
+        "type": "object",
+        "properties": {
+          "canonicalTargetId": {
+            "type": "string"
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "egressPermitted": {
+            "type": "boolean"
+          },
+          "emojiSymbol": {
+            "type": "string"
+          },
+          "executionMode": {
+            "type": "string",
+            "enum": [
+              "VALIDATE_ONLY",
+              "VALIDATE_AND_EXECUTE"
+            ]
+          },
+          "governanceStatus": {
+            "type": "string",
+            "enum": [
+              "admitted",
+              "passed",
+              "recorded",
+              "blocked"
+            ]
+          },
+          "messageId": {
+            "type": "string"
+          },
+          "ontologyVerificationState": {
+            "type": "string"
+          },
+          "reactedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "reactionCount": {
+            "type": "integer"
+          },
+          "reactionId": {
+            "type": "string"
+          },
+          "repositoryAnchorId": {
+            "type": "string"
+          },
+          "updatedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "validationDigest": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "createdAt",
+          "egressPermitted",
+          "emojiSymbol",
+          "executionMode",
+          "governanceStatus",
+          "reactedAt",
+          "reactionCount",
+          "reactionId",
+          "validationDigest"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "start_thread",
+      "title": "Start Thread",
+      "readOnly": false,
+      "destructive": false,
+      "openWorld": false,
+      "screen": "app",
+      "input": {
+        "type": "object",
+        "properties": {
+          "canonicalTargetId": {
+            "type": "string"
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "egressPermitted": {
+            "type": "boolean"
+          },
+          "executionMode": {
+            "type": "string",
+            "enum": [
+              "VALIDATE_ONLY",
+              "VALIDATE_AND_EXECUTE"
+            ]
+          },
+          "governanceStatus": {
+            "type": "string",
+            "enum": [
+              "admitted",
+              "passed",
+              "recorded",
+              "blocked"
+            ]
+          },
+          "isClosed": {
+            "type": "boolean"
+          },
+          "lastReplyAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "messageId": {
+            "type": "string"
+          },
+          "ontologyVerificationState": {
+            "type": "string"
+          },
+          "replyCount": {
+            "type": "integer"
+          },
+          "repositoryAnchorId": {
+            "type": "string"
+          },
+          "rootMessageId": {
+            "type": "string"
+          },
+          "threadId": {
+            "type": "string"
+          },
+          "updatedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "validationDigest": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "createdAt",
+          "egressPermitted",
+          "executionMode",
+          "governanceStatus",
+          "lastReplyAt",
+          "replyCount",
+          "rootMessageId",
+          "threadId",
+          "validationDigest"
+        ],
+        "additionalProperties": false
+      }
+    }
+  ],
+  "screenTools": [
+    {
+      "name": "get_state",
+      "title": "Yoro の画面が状態を読む",
+      "readOnly": true,
+      "destructive": false,
+      "openWorld": false,
+      "visibility": [
+        "app"
+      ],
+      "screen": "app"
+    },
+    {
+      "name": "put_state",
+      "title": "Yoro の画面が状態を保存する",
+      "readOnly": false,
+      "destructive": true,
+      "openWorld": false,
+      "visibility": [
+        "app"
+      ],
+      "screen": "app"
+    }
+  ],
+  "mcpTools": [
+    {
+      "toolName": "yoro_list_space",
+      "operationId": "list_space",
+      "readOnly": true,
+      "destructive": false,
+      "openWorld": false,
+      "consentRequired": false,
+      "resourceUri": "ui://network.awai.yoro/app"
+    },
+    {
+      "toolName": "yoro_list_member",
+      "operationId": "list_member",
+      "readOnly": true,
+      "destructive": false,
+      "openWorld": false,
+      "consentRequired": false,
+      "resourceUri": "ui://network.awai.yoro/app"
+    },
+    {
+      "toolName": "yoro_list_message",
+      "operationId": "list_message",
+      "readOnly": true,
+      "destructive": false,
+      "openWorld": false,
+      "consentRequired": false,
+      "resourceUri": "ui://network.awai.yoro/app"
+    },
+    {
+      "toolName": "yoro_list_thread",
+      "operationId": "list_thread",
+      "readOnly": true,
+      "destructive": false,
+      "openWorld": false,
+      "consentRequired": false,
+      "resourceUri": "ui://network.awai.yoro/app"
+    },
+    {
+      "toolName": "yoro_list_mention",
+      "operationId": "list_mention",
+      "readOnly": true,
+      "destructive": false,
+      "openWorld": false,
+      "consentRequired": false,
+      "resourceUri": "ui://network.awai.yoro/app"
+    },
+    {
+      "toolName": "yoro_list_reaction",
+      "operationId": "list_reaction",
+      "readOnly": true,
+      "destructive": false,
+      "openWorld": false,
+      "consentRequired": false,
+      "resourceUri": "ui://network.awai.yoro/app"
+    },
+    {
+      "toolName": "yoro_create_space",
+      "operationId": "create_space",
+      "readOnly": false,
+      "destructive": false,
+      "openWorld": false,
+      "consentRequired": true,
+      "resourceUri": "ui://network.awai.yoro/app"
+    },
+    {
+      "toolName": "yoro_post_message",
+      "operationId": "post_message",
+      "readOnly": false,
+      "destructive": false,
+      "openWorld": false,
+      "consentRequired": true,
+      "resourceUri": "ui://network.awai.yoro/app"
+    },
+    {
+      "toolName": "yoro_edit_message",
+      "operationId": "edit_message",
+      "readOnly": false,
+      "destructive": false,
+      "openWorld": false,
+      "consentRequired": true,
+      "resourceUri": "ui://network.awai.yoro/app"
+    },
+    {
+      "toolName": "yoro_archive_space",
+      "operationId": "archive_space",
+      "readOnly": false,
+      "destructive": true,
+      "openWorld": false,
+      "consentRequired": true,
+      "resourceUri": "ui://network.awai.yoro/app"
+    },
+    {
+      "toolName": "yoro_add_reaction",
+      "operationId": "add_reaction",
+      "readOnly": false,
+      "destructive": false,
+      "openWorld": false,
+      "consentRequired": true,
+      "resourceUri": "ui://network.awai.yoro/app"
+    },
+    {
+      "toolName": "yoro_start_thread",
+      "operationId": "start_thread",
+      "readOnly": false,
+      "destructive": false,
+      "openWorld": false,
+      "consentRequired": true,
+      "resourceUri": "ui://network.awai.yoro/app"
+    }
+  ],
+  "agUiMappings": [
+    {
+      "operationId": "list_space",
+      "eventName": "STATE_SNAPSHOT",
+      "stateField": "Space",
+      "sourceKind": "object",
+      "sourceApiName": "Space",
+      "direction": "state",
+      "mappingStatus": "implemented"
+    },
+    {
+      "operationId": "list_member",
+      "eventName": "STATE_SNAPSHOT",
+      "stateField": "Member",
+      "sourceKind": "object",
+      "sourceApiName": "Member",
+      "direction": "state",
+      "mappingStatus": "implemented"
+    },
+    {
+      "operationId": "list_message",
+      "eventName": "STATE_SNAPSHOT",
+      "stateField": "Message",
+      "sourceKind": "object",
+      "sourceApiName": "Message",
+      "direction": "state",
+      "mappingStatus": "implemented"
+    },
+    {
+      "operationId": "list_thread",
+      "eventName": "STATE_SNAPSHOT",
+      "stateField": "Thread",
+      "sourceKind": "object",
+      "sourceApiName": "Thread",
+      "direction": "state",
+      "mappingStatus": "implemented"
+    },
+    {
+      "operationId": "list_mention",
+      "eventName": "STATE_SNAPSHOT",
+      "stateField": "Mention",
+      "sourceKind": "object",
+      "sourceApiName": "Mention",
+      "direction": "state",
+      "mappingStatus": "implemented"
+    },
+    {
+      "operationId": "list_reaction",
+      "eventName": "STATE_SNAPSHOT",
+      "stateField": "Reaction",
+      "sourceKind": "object",
+      "sourceApiName": "Reaction",
+      "direction": "state",
+      "mappingStatus": "implemented"
+    },
+    {
+      "operationId": "create_space",
+      "eventName": "ACTION_REQUEST",
+      "actionName": "create-space",
+      "sourceKind": "action",
+      "sourceApiName": "create-space",
+      "direction": "action",
+      "consentRequired": true,
+      "mappingStatus": "implemented"
+    },
+    {
+      "operationId": "post_message",
+      "eventName": "ACTION_REQUEST",
+      "actionName": "post-message",
+      "sourceKind": "action",
+      "sourceApiName": "post-message",
+      "direction": "action",
+      "consentRequired": true,
+      "mappingStatus": "implemented"
+    },
+    {
+      "operationId": "edit_message",
+      "eventName": "ACTION_REQUEST",
+      "actionName": "edit-message",
+      "sourceKind": "action",
+      "sourceApiName": "edit-message",
+      "direction": "action",
+      "consentRequired": true,
+      "mappingStatus": "implemented"
+    },
+    {
+      "operationId": "archive_space",
+      "eventName": "ACTION_REQUEST",
+      "actionName": "archive-space",
+      "sourceKind": "action",
+      "sourceApiName": "archive-space",
+      "direction": "action",
+      "consentRequired": true,
+      "mappingStatus": "implemented"
+    },
+    {
+      "operationId": "add_reaction",
+      "eventName": "ACTION_REQUEST",
+      "actionName": "add-reaction",
+      "sourceKind": "action",
+      "sourceApiName": "add-reaction",
+      "direction": "action",
+      "consentRequired": true,
+      "mappingStatus": "implemented"
+    },
+    {
+      "operationId": "start_thread",
+      "eventName": "ACTION_REQUEST",
+      "actionName": "start-thread",
+      "sourceKind": "action",
+      "sourceApiName": "start-thread",
+      "direction": "action",
+      "consentRequired": true,
+      "mappingStatus": "implemented"
+    }
+  ],
+  "a2UiMappings": [
+    {
+      "operationId": "list_space",
+      "surfaceId": "yoro-space",
+      "componentType": "List",
+      "dataField": "Space",
+      "sourceKind": "object",
+      "sourceApiName": "Space",
+      "mappingStatus": "implemented"
+    },
+    {
+      "operationId": "list_member",
+      "surfaceId": "yoro-member",
+      "componentType": "List",
+      "dataField": "Member",
+      "sourceKind": "object",
+      "sourceApiName": "Member",
+      "mappingStatus": "implemented"
+    },
+    {
+      "operationId": "list_message",
+      "surfaceId": "yoro-message",
+      "componentType": "List",
+      "dataField": "Message",
+      "sourceKind": "object",
+      "sourceApiName": "Message",
+      "mappingStatus": "implemented"
+    },
+    {
+      "operationId": "list_thread",
+      "surfaceId": "yoro-thread",
+      "componentType": "List",
+      "dataField": "Thread",
+      "sourceKind": "object",
+      "sourceApiName": "Thread",
+      "mappingStatus": "implemented"
+    },
+    {
+      "operationId": "list_mention",
+      "surfaceId": "yoro-mention",
+      "componentType": "List",
+      "dataField": "Mention",
+      "sourceKind": "object",
+      "sourceApiName": "Mention",
+      "mappingStatus": "implemented"
+    },
+    {
+      "operationId": "list_reaction",
+      "surfaceId": "yoro-reaction",
+      "componentType": "List",
+      "dataField": "Reaction",
+      "sourceKind": "object",
+      "sourceApiName": "Reaction",
+      "mappingStatus": "implemented"
+    },
+    {
+      "operationId": "create_space",
+      "surfaceId": "yoro-actions",
+      "componentType": "Button",
+      "dataField": "create_space",
+      "actionName": "create-space",
+      "sourceKind": "action",
+      "sourceApiName": "create-space",
+      "mappingStatus": "implemented"
+    },
+    {
+      "operationId": "post_message",
+      "surfaceId": "yoro-actions",
+      "componentType": "Button",
+      "dataField": "post_message",
+      "actionName": "post-message",
+      "sourceKind": "action",
+      "sourceApiName": "post-message",
+      "mappingStatus": "implemented"
+    },
+    {
+      "operationId": "edit_message",
+      "surfaceId": "yoro-actions",
+      "componentType": "Button",
+      "dataField": "edit_message",
+      "actionName": "edit-message",
+      "sourceKind": "action",
+      "sourceApiName": "edit-message",
+      "mappingStatus": "implemented"
+    },
+    {
+      "operationId": "archive_space",
+      "surfaceId": "yoro-actions",
+      "componentType": "Button",
+      "dataField": "archive_space",
+      "actionName": "archive-space",
+      "sourceKind": "action",
+      "sourceApiName": "archive-space",
+      "mappingStatus": "implemented"
+    },
+    {
+      "operationId": "add_reaction",
+      "surfaceId": "yoro-actions",
+      "componentType": "Button",
+      "dataField": "add_reaction",
+      "actionName": "add-reaction",
+      "sourceKind": "action",
+      "sourceApiName": "add-reaction",
+      "mappingStatus": "implemented"
+    },
+    {
+      "operationId": "start_thread",
+      "surfaceId": "yoro-actions",
+      "componentType": "Button",
+      "dataField": "start_thread",
+      "actionName": "start-thread",
+      "sourceKind": "action",
+      "sourceApiName": "start-thread",
+      "mappingStatus": "implemented"
+    }
+  ],
+  "catalog": {
+    "source": "osdk/ontology.json",
+    "objects": [
+      "Space",
+      "Member",
+      "Message",
+      "Thread",
+      "Mention",
+      "Reaction"
+    ],
+    "actions": [
+      "create-space",
+      "post-message",
+      "edit-message",
+      "archive-space",
+      "add-reaction",
+      "start-thread"
+    ],
+    "functions": [],
+    "toolCount": 12
+  }
+}
