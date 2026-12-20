@@ -1,4 +1,19 @@
 /* Yoro on the Awai UI tokens (vendor/awai-ui). */
+.yoro-shell {
+  inline-size: 100%;
+  max-inline-size: 1120px;
+  margin-inline: auto;
+}
+
+/* Keep the actual search control a full touch target, not just its wrapper. */
+.yoro-shell .awai-search {
+  padding-block: 8px;
+}
+
+.yoro-shell .awai-search input {
+  min-block-size: 48px;
+}
+
 .yoro-main{padding-block-end:calc(200px + env(safe-area-inset-bottom,0px))}
 .yoro-unread strong{font-weight:700}
 .yoro-messages{gap:12px}
