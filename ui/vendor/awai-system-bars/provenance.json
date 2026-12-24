@@ -1,0 +1,9 @@
+{
+  "repository": "https://github.com/network-awai/awai-os",
+  "revision": "20b9ab5d4947d4d7ec9b625ed49905da8a38eda2",
+  "source": "packages/awai-system-bars/android",
+  "sourceFiles": {
+    "SystemBarAppearance.java": "f2219ff365239851ed8f700a4fb5a1ca2055830eb18c5635b72b391d9ae19916",
+    "SystemBars.java": "94342ab9c548bd0ab09c66f10f931bc5ab278f9610ed72edd27972c0edfa4cbd"
+  }
+}
