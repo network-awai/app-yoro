@@ -8,7 +8,8 @@ import { createRoot } from "react-dom/client";
 import { App } from "./App.js";
 import { createHost } from "./awai-osdk/host.js";
 import { createBrowserMurakumoClient } from "./awai-osdk/murakumo.js";
-import { createYoroEngine, ME } from "./runtime.js";
+import { openJournal } from "./awai-osdk/journal.js";
+import { createYoroEngine, ME, STORAGE_KEY } from "./runtime.js";
 
 const rootEl = document.getElementById("root");
 if (!rootEl) throw new Error("Missing #root mount point");
@@ -18,7 +19,7 @@ const mcpStorage = mcp ? {
   getItem: () => JSON.stringify({ schema: "awai.ontology-journal.v1", entries: [] }),
   setItem: () => {},
 } : globalThis.localStorage;
-const engine = createYoroEngine({ storage: mcpStorage });
+const engine = createYoroEngine(mcp ? { storage: mcpStorage } : await openJournal(STORAGE_KEY, mcpStorage));
 if (mcp) {
   type RpcMessage = { jsonrpc?: string; id?: string; method?: string; result?: unknown; error?: { message?: string } };
   const pending = new Map<string, (message: RpcMessage) => void>();

@@ -12,7 +12,7 @@ export const STORAGE_KEY = "network.awai.yoro:ontology-journal";
 /** The person using Yoro on this device: an opaque handle and their renrakusaki Person id. */
 export const ME = "watashi";
 
-export function createYoroEngine(opts: { storage?: EngineConfig["storage"]; now?: () => Date } = {}) {
+export function createYoroEngine(opts: { storage?: EngineConfig["storage"]; saveDurably?: EngineConfig["saveDurably"]; now?: () => Date } = {}) {
   return new LocalOntologyEngine({
     ontologyRid: ONTOLOGY_RID,
     ontologyApiName: ONTOLOGY_API_NAME,
@@ -24,6 +24,7 @@ export function createYoroEngine(opts: { storage?: EngineConfig["storage"]; now?
     runQuery: runQuery as unknown as EngineConfig["runQuery"],
     storageKey: STORAGE_KEY,
     storage: opts.storage,
+    saveDurably: opts.saveDurably,
     now: opts.now,
     describeError,
   });

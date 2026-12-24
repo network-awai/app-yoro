@@ -6,8 +6,8 @@
 // (osdk/ontology-runtime.mts + osdk/domain-rules.mts + osdk/functions.mts). Nothing leaves the device:
 // the transport never calls the network, and the client's base URL is a placeholder origin.
 //
-// Storage: every executed action is appended to a journal in app-private storage (WebView
-// localStorage, the Awai FS-backed app data on Android). On start the journal is replayed through the
+// Storage: every executed action is appended to a journal in app-private storage (a native file under
+// Tauri, WebView localStorage in a browser; see journal.ts). On start the journal is replayed through the
 // same validation rules, so stored data is always data the ontology accepted. Default egress is off
 // (Green-Cross ADR-2608130100): an action that asks for egress is refused, and secret-shaped values
 // are refused before they are stored (Credential Cards ADR-0093).
@@ -64,6 +64,8 @@ export interface EngineConfig {
   /** Storage key of the action journal. Omit `storage` for an in-memory engine (tests). */
   storageKey: string;
   storage?: Pick<Storage, "getItem" | "setItem"> | null;
+  /** Resolves once the journal is on disk. When given, an action counts as done only after that. */
+  saveDurably?: (journal: string) => Promise<void>;
   now?: () => Date;
   /** Japanese text for a rule code (RuleError) shown to the person. */
   describeError?: (code: string) => string;
@@ -127,6 +129,8 @@ export class LocalOntologyEngine {
   readonly journal: JournalEntry[] = [];
   /** Journal entries the current rules refused on replay; kept in storage, never dropped. */
   readonly refusedOnReplay: Array<JournalEntry & { code: string }> = [];
+  /** AWAI-4597 unreadable journal state. Original bytes stay untouched; writes fail closed. */
+  readonly journalUnreadable: { code: string } | null;
   private store: RuntimeStore;
   private readonly listeners = new Set<(entry: JournalEntry) => void>();
   private readonly links = new Map<string, { from: string; to: string; fromProp: string; toProp: string }>();
@@ -141,33 +145,38 @@ export class LocalOntologyEngine {
       this.links.set(`${o.objectTypeRidOneSide}:${o.oneToManyLinkMetadata.apiName}`, { from: o.objectTypeRidOneSide, to: o.objectTypeRidManySide, fromProp: from.apiName, toProp: to.apiName });
       this.links.set(`${o.objectTypeRidManySide}:${o.manyToOneLinkMetadata.apiName}`, { from: o.objectTypeRidManySide, to: o.objectTypeRidOneSide, fromProp: to.apiName, toProp: from.apiName });
     }
-    this.replay();
+    this.journalUnreadable = this.replay();
   }
 
   private now(): Date {
     return this.config.now ? this.config.now() : new Date();
   }
 
-  private replay(): void {
+  private replay(): { code: string } | null {
     const raw = this.config.storage?.getItem(this.config.storageKey);
-    if (!raw) return;
+    if (!raw) return null;
     let entries: JournalEntry[];
     try {
       const parsed = JSON.parse(raw) as { schema?: string; entries?: JournalEntry[] };
       if (parsed.schema !== "awai.ontology-journal.v1" || !Array.isArray(parsed.entries)) throw new Error("schema");
       entries = parsed.entries;
     } catch {
-      throw new Error("ONTOLOGY_JOURNAL_UNREADABLE");
+      return { code: "ONTOLOGY_JOURNAL_UNREADABLE" };
     }
     for (const e of entries) {
       const r = this.store.execute(e.a, e.p, new Date(e.t));
       this.journal.push(e);
       if (!r.ok) this.refusedOnReplay.push({ ...e, code: r.code });
     }
+    return null;
+  }
+
+  private serialize(entries: readonly JournalEntry[]): string {
+    return JSON.stringify({ schema: "awai.ontology-journal.v1", entries });
   }
 
   private persist(): void {
-    this.config.storage?.setItem(this.config.storageKey, JSON.stringify({ schema: "awai.ontology-journal.v1", entries: this.journal }));
+    this.config.storage?.setItem(this.config.storageKey, this.serialize(this.journal));
   }
 
   subscribe(listener: (entry: JournalEntry) => void): () => void {
@@ -180,14 +189,16 @@ export class LocalOntologyEngine {
   }
 
   /** VALIDATE_ONLY without writing anything. */
-  validate(apiName: string, params: Params): RuntimeResult {
+  validate(apiName: string, params: Params, now: Date = this.now()): RuntimeResult {
+    if (this.journalUnreadable) return { ok: false, code: this.journalUnreadable.code };
     const guard = guardParams(params);
     if (guard) return { ok: false, code: guard };
-    return this.store.apply(apiName, params, { mode: "VALIDATE_ONLY", now: this.now() });
+    return this.store.apply(apiName, params, { mode: "VALIDATE_ONLY", now });
   }
 
   /** VALIDATE_ONLY, then VALIDATE_AND_EXECUTE (the runtime runs both), then journal the action. */
   execute(apiName: string, params: Params, now: Date = this.now()): RuntimeResult {
+    if (this.journalUnreadable) return { ok: false, code: this.journalUnreadable.code };
     const guard = guardParams(params);
     if (guard) return { ok: false, code: guard };
     const result = this.store.execute(apiName, params, now);
@@ -198,6 +209,30 @@ export class LocalOntologyEngine {
       for (const l of this.listeners) l(entry);
     }
     return result;
+  }
+
+  private commits: Promise<unknown> = Promise.resolve();
+
+  /**
+   * execute() for the person's actions: with `saveDurably` the journal including the action is on disk
+   * before anything changes here, one action at a time. A failed write changes nothing (AWAI-4391).
+   */
+  commit(apiName: string, params: Params): Promise<RuntimeResult> {
+    const { saveDurably } = this.config;
+    if (!saveDurably) return Promise.resolve(this.execute(apiName, params));
+    const run = this.commits.then(async (): Promise<RuntimeResult> => {
+      const now = this.now();
+      const checked = this.validate(apiName, params, now);
+      if (!checked.ok) return checked;
+      try {
+        await saveDurably(this.serialize([...this.journal, { a: apiName, p: { ...params }, t: now.toISOString() }]));
+      } catch {
+        return { ok: false, code: "JOURNAL_NOT_SAVED" };
+      }
+      return this.execute(apiName, params, now);
+    });
+    this.commits = run.catch(() => undefined);
+    return run;
   }
 
   query(apiName: string, params: Params): unknown {
@@ -451,7 +486,7 @@ export class LocalOntologyEngine {
         const validateOnly = body.options?.mode === "VALIDATE_ONLY";
         const edits: Array<{ type: string; objectType: string; primaryKey: string }> = [];
         for (const params of requests) {
-          const r = validateOnly ? this.validate(apiName, params) : this.execute(apiName, params);
+          const r = validateOnly ? this.validate(apiName, params) : await this.commit(apiName, params);
           if (!r.ok) {
             const message = cfg.describeError ? cfg.describeError(r.code) : r.code;
             return json({ validation: { result: "INVALID", submissionCriteria: [{ result: "INVALID", configuredFailureMessage: message }], parameters: {}, code: r.code } });

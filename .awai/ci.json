@@ -17,6 +17,36 @@
       ]
     },
     {
+      "id": "ui",
+      "install": [
+        "pnpm --dir ui install --frozen-lockfile"
+      ],
+      "steps": [
+        {
+          "id": "typecheck",
+          "run": "pnpm --dir ui run typecheck"
+        },
+        {
+          "id": "test",
+          "run": "pnpm --dir ui run test"
+        }
+      ]
+    },
+    {
+      "id": "journal",
+      "workdir": "ui/src-tauri/awai-journal",
+      "install": [
+        "cargo fetch --locked"
+      ],
+      "steps": [
+        {
+          "id": "cargo-test",
+          "run": "cargo test --locked --offline",
+          "timeoutSec": 600
+        }
+      ]
+    },
+    {
       "id": "apk",
       "tier": "main",
       "install": [

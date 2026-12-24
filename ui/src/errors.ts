@@ -71,6 +71,7 @@ const TEXT: Record<string, string> = {
   MURAKUMO_INVALID_REQUEST: "エージェントへの入力が正しくないため、送信を止めました。",
   MURAKUMO_UNAVAILABLE: "Murakumo に接続できないため、応答を取得できませんでした（代替送信はしません）。",
   MURAKUMO_RESPONSE_INVALID: "Murakumo の応答形式が正しくないため、保存しませんでした。",
+  JOURNAL_NOT_SAVED: "保存できませんでした。もう一度お試しください。",
 };
 
 export function describeError(code: string): string {
