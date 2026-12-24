@@ -5,7 +5,7 @@
   "app": {
     "appId": "network.awai.yoro",
     "title": "Yoro",
-    "version": "0.1.0",
+    "version": "0.2.0",
     "description": "よろ is a local chat app. Its operations stay on this device and writes ask for operation-specific consent."
   },
   "screen": {
