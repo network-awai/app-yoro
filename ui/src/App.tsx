@@ -18,7 +18,7 @@ export interface AppProps {
 }
 
 export function App({ client, engine, host, murakumo, me }: AppProps) {
-  useEffect(() => bind_native(document.documentElement), []);
+  useEffect(() => bind_native(document.documentElement, { tonal: ".awai-button--tonal", text: ".awai-button--text", skip: ".kotoba-client-consent,.yoro-space-row" }), []);
   return (
     <OsdkThemeProvider defaultTheme="system">
       <OsdkProvider client={client}>

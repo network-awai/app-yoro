@@ -28,3 +28,5 @@
 .yoro-message-agent{border-inline-start:4px solid var(--awai-primary);background:var(--awai-surface)}
 .yoro-agent-notice{margin:0;padding:8px 12px;border-radius:8px;border:1px solid var(--awai-border);background:var(--awai-surface);color:var(--awai-text);font-size:.875rem}
 .yoro-agent-error{margin:0;padding:8px 12px;border-radius:8px;border:1px solid var(--awai-danger, var(--awai-border));background:var(--awai-surface);color:var(--awai-danger, var(--awai-text));font-size:.875rem}
+.yoro-space-row{display:flex;flex-direction:column;gap:2px;inline-size:100%;min-block-size:56px;padding:12px 16px;border:1px solid var(--awai-border);border-radius:var(--awai-radius-medium);background:var(--awai-background);color:var(--awai-text);font:inherit;text-align:start;cursor:pointer}
+.yoro-space-row[aria-current]{background:var(--awai-container);color:var(--awai-onContainer);border-color:var(--awai-primary)}
