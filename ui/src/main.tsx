@@ -7,6 +7,7 @@ import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import { App } from "./App.js";
 import { createHost } from "./awai-osdk/host.js";
+import { createBrowserMurakumoClient } from "./awai-osdk/murakumo.js";
 import { createYoroEngine, ME } from "./runtime.js";
 
 const rootEl = document.getElementById("root");
@@ -69,6 +70,6 @@ if (mcp) {
 }
 createRoot(rootEl).render(
   <StrictMode>
-    <App client={engine.createClient()} engine={engine} host={createHost()} me={ME} />
+    <App client={engine.createClient()} engine={engine} host={createHost()} murakumo={createBrowserMurakumoClient()} me={ME} />
   </StrictMode>,
 );

@@ -28,4 +28,21 @@ describe("negative controls", () => {
     const manifest = readFileSync(join(root, "src-tauri/gen/android/app/src/main/AndroidManifest.xml"), "utf8");
     expect(manifest).not.toContain("android.permission.INTERNET");
   });
+  it("production sources contain zero references to the retired external chat-agent proxy", () => {
+    const repoRoot = resolve(root, "..");
+    const retiredHost = ["chat-agent", "etzhayyim", "com"].join(".");
+    const targets: string[] = [
+      ...screens.map((f) => join(src, f)),
+      join(src, "awai-osdk/murakumo.ts"),
+      ...(readdirSync(join(repoRoot, "osdk")) as string[])
+        .filter((f) => /\.(?:mts|ts)$/.test(f) && !f.endsWith(".test.mts"))
+        .map((f) => join(repoRoot, "osdk", f)),
+      ...(readdirSync(join(repoRoot, "operations")) as string[])
+        .filter((f) => /\.(?:mts|ts)$/.test(f) && !f.endsWith(".test.mts"))
+        .map((f) => join(repoRoot, "operations", f)),
+    ];
+    for (const file of targets) {
+      expect(readFileSync(file, "utf8"), file).not.toContain(retiredHost);
+    }
+  });
 });

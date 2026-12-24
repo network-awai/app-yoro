@@ -7,7 +7,7 @@ The screens of the main flows, on the app's own Ontology SDK (codex:awai-apps-ui
 - **メンバー** (`spaceMembers`): roles, leave or remove, notification level; members added from 連絡先 behind the consent step.
 - **設定**: name, description, external members, archive, delete.
 - **メンション** (`mentionsOfMe`) and **検索** (`searchMessages`).
-- Agent chats are not offered here: they need an agent model, which this task does not provide.
+- **エージェントチャット** (`Space` `spaceType: "agent-chat"`, `Message` `messageRole: "agent"`): in-repo OSDK + Murakumo interface (`../osdk/murakumo.mts` + `src/awai-osdk/murakumo.ts`), fail-closed when Murakumo is unconfigured or unavailable (default egress off under ADR-2608130100, zero external proxy fallback, ADR-0093 secret checks).
 
 ## How it is built
 

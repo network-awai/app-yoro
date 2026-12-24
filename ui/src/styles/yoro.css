@@ -23,3 +23,8 @@
 .yoro-actions{gap:0}
 .yoro-composer{position:fixed;inset-inline:0;inset-block-end:0;z-index:4;display:flex;flex-direction:column;gap:8px;padding:8px 12px calc(8px + env(safe-area-inset-bottom,0px));background:var(--awai-background);border-block-start:1px solid var(--awai-border)}
 .yoro-composer textarea{inline-size:100%}
+.yoro-agent-chat-list{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:8px}
+.yoro-message-role{font-size:.75rem;font-weight:600;color:var(--awai-muted)}
+.yoro-message-agent{border-inline-start:4px solid var(--awai-primary);background:var(--awai-surface)}
+.yoro-agent-notice{margin:0;padding:8px 12px;border-radius:8px;border:1px solid var(--awai-border);background:var(--awai-surface);color:var(--awai-text);font-size:.875rem}
+.yoro-agent-error{margin:0;padding:8px 12px;border-radius:8px;border:1px solid var(--awai-danger, var(--awai-border));background:var(--awai-surface);color:var(--awai-danger, var(--awai-text));font-size:.875rem}

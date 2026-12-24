@@ -3,7 +3,10 @@ const TEXT: Record<string, string> = {
   SPACE_NOT_FOUND: "スペースが見つかりません。",
   SPACE_ARCHIVED: "アーカイブしたスペースでは書き込めません。先に戻してください。",
   SPACE_NAME_REQUIRED: "スペースの名前を入れてください。",
+  SPACE_TYPE_INVALID: "チャットの種類が正しくありません。",
+  AGENT_MODEL_REQUIRED: "エージェントとのチャットにはモデルの指定が必要です。",
   AGENT_MODEL_ONLY_FOR_AGENT_CHAT: "エージェントのモデルはエージェントとのチャットだけで選べます。",
+  AGENT_MESSAGE_ONLY_IN_AGENT_CHAT: "エージェントの応答はエージェントとのチャットにだけ保存できます。",
   DM_NOT_THREADED: "1対1のチャットにはスレッドはありません。",
   DM_FULL: "1対1のチャットには2人までしか入れません。",
   NOTHING_TO_UPDATE: "変更がありません。",
@@ -61,6 +64,13 @@ const TEXT: Record<string, string> = {
   DUPLICATE_PRIMARY_KEY: "同じものがすでにあります。",
   OBJECT_NOT_FOUND: "見つかりません。もう削除されたかもしれません。",
   "ADR-2608130100:EGRESS_REJECTED": "端末の外への送信はできません。",
+  MURAKUMO_UNCONFIGURED: "Murakumo の接続先が未設定のため、応答は取得しません（fail-closed・外部送信オフ）。",
+  MURAKUMO_EGRESS_DISABLED: "Murakumo の HTTPS 外部送信は無効化されています（fail-closed・ADR-2608130100）。",
+  MURAKUMO_ENDPOINT_REJECTED: "許可されていない接続先は拒否されました（fail-closed）。",
+  MURAKUMO_SECRET_REJECTED: "鍵やパスワードのような文字が含まれるため、送信または保存を止めました（ADR-0093）。",
+  MURAKUMO_INVALID_REQUEST: "エージェントへの入力が正しくないため、送信を止めました。",
+  MURAKUMO_UNAVAILABLE: "Murakumo に接続できないため、応答を取得できませんでした（代替送信はしません）。",
+  MURAKUMO_RESPONSE_INVALID: "Murakumo の応答形式が正しくないため、保存しませんでした。",
 };
 
 export function describeError(code: string): string {
