@@ -51,17 +51,17 @@
       "tier": "main",
       "install": [
         "pnpm --dir ui install --frozen-lockfile",
-        "pnpm --dir ui run build && pnpm --dir ui exec env CI=true tauri android build --debug --apk --target x86_64"
+        "pnpm --dir ui run build && pnpm --dir ui exec env CI=true tauri android build --apk --target aarch64 --target x86_64"
       ],
       "steps": [
         {
-          "id": "debug-apk",
-          "run": "pnpm --dir ui run build && pnpm --dir ui exec env CI=true tauri android build --debug --apk --target x86_64",
-          "timeoutSec": 1800
+          "id": "release-apk",
+          "run": "pnpm --dir ui run build && pnpm --dir ui exec env CI=true tauri android build --apk --target aarch64 --target x86_64 && mkdir -p release-apk && cp ui/src-tauri/gen/android/app/build/outputs/apk/universal/release/app-universal-release-unsigned.apk release-apk/awai-yoro-unsigned.apk",
+          "timeoutSec": 2700
         }
       ],
       "artifacts": [
-        "ui/src-tauri/gen/android/app/build/outputs/apk/universal/debug/app-universal-debug.apk"
+        "release-apk/awai-yoro-unsigned.apk"
       ]
     }
   ]
