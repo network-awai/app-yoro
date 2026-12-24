@@ -47,7 +47,6 @@ function YoroStateView({ state }: { state: ScreenState }) {
     <Container className="yoro-shell" data-state={state}>
       <Stack>
         <Heading level={1}>よろ</Heading>
-        <Status>{state}</Status>
         <Card>
           <Heading level={2}>{copy.title}</Heading>
           <p>{copy.detail}</p>
@@ -126,7 +125,7 @@ function YoroWorkspace() {
     <Container className="yoro-shell awai-native-host" data-state={state}>
       <Stack>
         <Heading level={1}>よろ</Heading>
-        <Status>{state}</Status>
+        {state === "loading" ? <Status>読み込んでいます。</Status> : null}
         {state === "stale" || state === "unknown" ? (
           <Card>
             <p>{state === "stale" ? "読み込み済みの内容は古い可能性があります。" : "値が未確認のため、件数や内容を表示しません。"}</p>

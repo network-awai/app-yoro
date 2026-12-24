@@ -21,7 +21,7 @@ describe("YoroScreen", () => {
   it.each(Object.entries(labels) as Array<[ScreenState, string]>)("renders %s distinctly", (state, label) => {
     render(<YoroScreen forcedState={state} />);
     expect(screen.getByRole("heading", { name: label })).toBeInTheDocument();
-    expect(screen.getByText(state)).toBeInTheDocument();
+    expect(screen.queryByText(state)).toBeNull();
   });
 
   it("does not show zero for an unconfirmed state", () => {
