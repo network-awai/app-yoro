@@ -1,6 +1,6 @@
 {
   "schema": "awai-repo-ci.v1",
-  "image": "awai-ci-node24:20261216",
+  "image": "awai-ci-android:20261224",
   "jobs": [
     {
       "id": "osdk",
@@ -14,6 +14,24 @@
           "run": "pnpm run check",
           "timeoutSec": 900
         }
+      ]
+    },
+    {
+      "id": "apk",
+      "tier": "main",
+      "install": [
+        "pnpm --dir ui install --frozen-lockfile",
+        "pnpm --dir ui run build && pnpm --dir ui exec tauri android build --debug --apk --target x86_64"
+      ],
+      "steps": [
+        {
+          "id": "debug-apk",
+          "run": "pnpm --dir ui run build && pnpm --dir ui exec tauri android build --debug --apk --target x86_64",
+          "timeoutSec": 1800
+        }
+      ],
+      "artifacts": [
+        "ui/src-tauri/gen/android/app/build/outputs/apk/universal/debug/app-universal-debug.apk"
       ]
     }
   ]
