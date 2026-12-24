@@ -7,10 +7,12 @@ import { OsdkProvider, useOsdkAction } from "@osdk/react";
 import type { AwaiHost, ObjectRef, OpenRequest } from "./host.js";
 import { openFailureText } from "./host.js";
 import type { LocalOntologyEngine } from "./engine.js";
+import { createBrowserMurakumoClient, type MurakumoAgentChatClient } from "./murakumo.js";
 
 export interface AwaiContextValue {
   engine: LocalOntologyEngine;
   host: AwaiHost;
+  murakumo: MurakumoAgentChatClient;
   /** Every object type of this ontology, so Functions refresh after any action. */
   objectTypes: readonly string[];
   /** Opaque handle of the person using the app on this device. */
@@ -25,12 +27,20 @@ export function useAwai(): AwaiContextValue {
   return v;
 }
 
-export function AwaiProvider(props: { client: Client; engine: LocalOntologyEngine; host: AwaiHost; me: string; children: ReactNode }) {
+export function AwaiProvider(props: {
+  client: Client;
+  engine: LocalOntologyEngine;
+  host: AwaiHost;
+  murakumo?: MurakumoAgentChatClient;
+  me: string;
+  children: ReactNode;
+}) {
   const [notice, setNotice] = useState("");
   const objectTypes = useMemo(() => Object.keys(props.engine.config.metadata.objectTypes), [props.engine]);
+  const murakumo = useMemo(() => props.murakumo ?? createBrowserMurakumoClient(), [props.murakumo]);
   const value = useMemo<AwaiContextValue>(
-    () => ({ engine: props.engine, host: props.host, objectTypes, me: props.me, notify: setNotice }),
-    [props.engine, props.host, objectTypes, props.me],
+    () => ({ engine: props.engine, host: props.host, murakumo, objectTypes, me: props.me, notify: setNotice }),
+    [props.engine, props.host, murakumo, objectTypes, props.me],
   );
   return (
     <OsdkProvider client={props.client}>
