@@ -116,7 +116,7 @@ export namespace postMessage {
   };
 
   /**
-   * Posts a new message in a space authored by the acting member, with optional mentions and thread attachment.
+   * Posts a new message, optionally in a space. Its author, mentions and thread are not stored yet (2027-01-01, AWAI-5153).
    */
   export interface Params {
     readonly bodyText: ActionParam.PrimitiveType<'string'>;
@@ -157,7 +157,7 @@ export namespace postMessage {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Posts a new message in a space authored by the acting member, with optional mentions and thread attachment.
+     * Posts a new message, optionally in a space. Its author, mentions and thread are not stored yet (2027-01-01, AWAI-5153).
      */
     applyAction<OP extends ApplyActionOptions>(
       args: postMessage.Params,
@@ -172,7 +172,7 @@ export namespace postMessage {
 }
 
 /**
- * Posts a new message in a space authored by the acting member, with optional mentions and thread attachment.
+ * Posts a new message, optionally in a space. Its author, mentions and thread are not stored yet (2027-01-01, AWAI-5153).
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
@@ -199,7 +199,7 @@ export namespace postMessage {
 export interface postMessage extends ActionDefinition<postMessage.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'postMessage';
-    description: 'Posts a new message in a space authored by the acting member, with optional mentions and thread attachment.';
+    description: 'Posts a new message, optionally in a space. Its author, mentions and thread are not stored yet (2027-01-01, AWAI-5153).';
     displayName: 'Post Message';
     modifiedEntities: {
       Message: {

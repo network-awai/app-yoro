@@ -104,7 +104,7 @@ export namespace startThread {
   };
 
   /**
-   * Creates a new reply thread attached to an existing message within a space.
+   * Creates a new reply thread that names its root message. It is not checked yet that this message exists, and the space is not stored (2027-01-01, AWAI-5153).
    */
   export interface Params {
     readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
@@ -141,7 +141,7 @@ export namespace startThread {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Creates a new reply thread attached to an existing message within a space.
+     * Creates a new reply thread that names its root message. It is not checked yet that this message exists, and the space is not stored (2027-01-01, AWAI-5153).
      */
     applyAction<OP extends ApplyActionOptions>(
       args: startThread.Params,
@@ -156,7 +156,7 @@ export namespace startThread {
 }
 
 /**
- * Creates a new reply thread attached to an existing message within a space.
+ * Creates a new reply thread that names its root message. It is not checked yet that this message exists, and the space is not stored (2027-01-01, AWAI-5153).
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
@@ -181,7 +181,7 @@ export namespace startThread {
 export interface startThread extends ActionDefinition<startThread.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'startThread';
-    description: 'Creates a new reply thread attached to an existing message within a space.';
+    description: 'Creates a new reply thread that names its root message. It is not checked yet that this message exists, and the space is not stored (2027-01-01, AWAI-5153).';
     displayName: 'Start Thread';
     modifiedEntities: {
       Thread: {

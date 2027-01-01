@@ -5400,7 +5400,7 @@
                 },
                 "enableLayoutUserSwitch": false
               },
-              "description": "Posts a new message in a space authored by the acting member, with optional mentions and thread attachment.",
+              "description": "Posts a new message, optionally in a space. Its author, mentions and thread are not stored yet (2027-01-01, AWAI-5153).",
               "displayName": "Post Message",
               "icon": {
                 "type": "blueprint",
@@ -8731,7 +8731,7 @@
                 },
                 "enableLayoutUserSwitch": false
               },
-              "description": "Creates a new reply thread attached to an existing message within a space.",
+              "description": "Creates a new reply thread that names its root message. It is not checked yet that this message exists, and the space is not stored (2027-01-01, AWAI-5153).",
               "displayName": "Start Thread",
               "icon": {
                 "type": "blueprint",
