@@ -113,7 +113,7 @@
     (:target :yoro-chat-ontology/Message)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Posts a new message in a space authored by the acting member, with optional mentions and thread attachment."))
+    (:meaning "Posts a new message, optionally in a space. Its author, mentions and thread are not stored yet (2027-01-01, AWAI-5153)."))
 
   (action :yoro-chat-ontology/edit-message
     (:target :yoro-chat-ontology/Message)
@@ -137,6 +137,6 @@
     (:target :yoro-chat-ontology/Thread)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Creates a new reply thread attached to an existing message within a space."))
+    (:meaning "Creates a new reply thread that names its root message. It is not checked yet that this message exists, and the space is not stored (2027-01-01, AWAI-5153)."))
 
 )

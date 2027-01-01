@@ -1,9 +1,9 @@
 {
   "ontologyRid": "ri.ontology.main.ontology.network-awai-app-yoro-v1",
   "ontologyApiName": "networkAwaiAppYoro",
-  "ontologySha256": "2ddfc3578117256cd8f43594204344458075da60dfd41811139169f9e584476f",
-  "ontologyMetadataSha256": "ccf15650464454d857ed8597adea68817c08450891a69ace83ea54729dfcd8fa",
-  "sdkTreeSha256": "9d187c1455ec093f1d7a4e911a84b38a01f9104d04e7aca329b32fd8d58a4a61",
+  "ontologySha256": "ab426cbae44094a825d4f7bf12bcff7a406fe293d193a91d0ce883badfdb6d4a",
+  "ontologyMetadataSha256": "1bc239d62a9322e8e0dd65c1f918ece7a9345dd21aa0880239265a27f4187d5c",
+  "sdkTreeSha256": "870b449211367ebc4c135a2a3e7a77b04cf2ced23a561d33ae060850b290c64d",
   "fileCount": 22,
   "files": [
     {
@@ -36,11 +36,11 @@
     },
     {
       "path": "sdk/ontology/actions/postMessage.ts",
-      "sha256": "36c6a1d043ed26ddb5fa7d5fe0b7243bb5d89d7dced36ebf7d14e5db9ff6cb45"
+      "sha256": "ce00c8317151ccd8a3bec5c14ba7b5f4071c449c2c1e225f62a3fe52ce42b36b"
     },
     {
       "path": "sdk/ontology/actions/startThread.ts",
-      "sha256": "b99f148a053030434b6f919dae75a5dcabf2d4a8e99737502c4a9b5f10211291"
+      "sha256": "866e33e10b7467d13b7013d61e6aa004b97cd835ed211e5ac0baf619189caff7"
     },
     {
       "path": "sdk/ontology/agents.ts",
